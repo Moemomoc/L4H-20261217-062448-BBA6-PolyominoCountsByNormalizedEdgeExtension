@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero steps produce exactly the singleton at the origin.",
+      "clause": "size",
+      "conclusion": "The shape in the witness has cardinality one more than the step count.",
+      "definitions": "The seed has one cell and each extension inserts an absent cell.",
+      "dependencies": "Image under a fixed translation preserves distinct cells.",
+      "hypotheses": "Use distinct integer cells sharing full sides. No convexity or absence of holes is imposed on the unrestricted count.",
+      "nonvacuity": "At every positive order the horizontal bar gives a connected example, so all three class counts are positive.",
+      "quantifiers": "For each natural step count the code test covers all connected shapes of that size. The relation even compares arbitrary finite inputs.",
+      "scope_and_credit": "The first section of the entry gives the equivalences. The cited enumeration paper on pages three and four confirms the distinct group actions. Its tables do not prove this recursion at every order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal neighbors have no crossing edge. A ring around a missing square is connected.",
+      "clause": "connected",
+      "conclusion": "This cut criterion excludes separate components and permits holes.",
+      "definitions": "A cut separating the root from any remaining cell must have a crossing adjacency.",
+      "dependencies": "Taking the component of the root as the cut detects disconnection.",
+      "hypotheses": "Use distinct integer cells sharing full sides. No convexity or absence of holes is imposed on the unrestricted count.",
+      "nonvacuity": "At every positive order the horizontal bar gives a connected example, so all three class counts are positive.",
+      "quantifiers": "For each natural step count the code test covers all connected shapes of that size. The relation even compares arbitrary finite inputs.",
+      "scope_and_credit": "The first section of the entry gives the equivalences. The cited enumeration paper on pages three and four confirms the distinct group actions. Its tables do not prove this recursion at every order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A horizontal domino and a vertical domino are different translation types.",
+      "clause": "fixed",
+      "conclusion": "Equality of normalized sets is equivalent to translation alone.",
+      "definitions": "The two coordinate minima specify one translation of every nonempty shape.",
+      "dependencies": "Translating both minima by the same displacement offsets the translation of the shape.",
+      "hypotheses": "Use distinct integer cells sharing full sides. No convexity or absence of holes is imposed on the unrestricted count.",
+      "nonvacuity": "At every positive order the horizontal bar gives a connected example, so all three class counts are positive.",
+      "quantifiers": "For each natural step count the code test covers all connected shapes of that size. The relation even compares arbitrary finite inputs.",
+      "scope_and_credit": "The first section of the entry gives the equivalences. The cited enumeration paper on pages three and four confirms the distinct group actions. Its tables do not prove this recursion at every order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two domino orientations determine one rotation code.",
+      "clause": "rotations",
+      "conclusion": "The image under the rotation code gives the number of one-sided classes.",
+      "definitions": "The four images normalize each quarter turn separately.",
+      "dependencies": "Every power of the quarter turn has an inverse in the same list.",
+      "hypotheses": "Use distinct integer cells sharing full sides. No convexity or absence of holes is imposed on the unrestricted count.",
+      "nonvacuity": "At every positive order the horizontal bar gives a connected example, so all three class counts are positive.",
+      "quantifiers": "For each natural step count the code test covers all connected shapes of that size. The relation even compares arbitrary finite inputs.",
+      "scope_and_credit": "The first section of the entry gives the equivalences. The cited enumeration paper on pages three and four confirms the distinct group actions. Its tables do not prove this recursion at every order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All eight actions on a singleton yield only one normalized result.",
+      "clause": "mirrors",
+      "conclusion": "Equality of the full codes allows either handedness of a shape.",
+      "definitions": "The code adds normalized turns of the reflection to the original turns.",
+      "dependencies": "Taking a finite union discards duplicates from stabilizers.",
+      "hypotheses": "Use distinct integer cells sharing full sides. No convexity or absence of holes is imposed on the unrestricted count.",
+      "nonvacuity": "At every positive order the horizontal bar gives a connected example, so all three class counts are positive.",
+      "quantifiers": "For each natural step count the code test covers all connected shapes of that size. The relation even compares arbitrary finite inputs.",
+      "scope_and_credit": "The first section of the entry gives the equivalences. The cited enumeration paper on pages three and four confirms the distinct group actions. Its tables do not prove this recursion at every order.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "039240915df03d09a2d4e1dd9c6c672a022071744fe5f12b9b5ff4128b36b2ce",
+  "repository": "lean4human/L4H-20261217-062448-BBA6-PolyominoCountsByNormalizedEdgeExtension",
+  "reviewer_operation": "site-review-fdTNJOGPlfXoZ8rVo30GAd9_AQC1Nd88TvEvEor-wPE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The point implements the three counts in the statement by fixing the whole growth procedure and requiring a bijection between its resulting codes and the appropriate equivalence classes at every order.",
+  "source_digest": "d390b06d8e102c2b6176d686568913c110455c5d68f9583b65fc297a8e19123e",
+  "target_id": "proposition"
+}

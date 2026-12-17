@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "order",
+      "id": "size",
+      "lean_fragment": "s.card = k+1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "edge-connected",
+      "id": "connected",
+      "lean_fragment": "∃ r, linked37 r s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "just translations",
+      "id": "fixed",
+      "lean_fragment": "∃ d, translate37 d s = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "chiral polyominoes",
+      "id": "rotations",
+      "lean_fragment": "spins37 oneRelation37",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "free polyominoes",
+      "id": "mirrors",
+      "lean_fragment": "oneRelation37 s t ∨ oneRelation37 (F37 s) t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2e3f06e4794790f5f545965590c65d88894d7fc5",
+  "reading": {
+    "en": {
+      "contribution": "The same set of translation representatives computes all three counts without assuming that every orbit has eight elements.",
+      "credit": "TOPP asks for three counts. The recurrence gives an algorithmic answer for every positive order. It makes no efficiency or closed form claim.",
+      "motivation": "Symmetric shapes have smaller orbits, so dividing the fixed count by eight can fail.",
+      "statement": "Start with the origin cell. At each step adjoin any unoccupied edge neighbor, subtract the two coordinate minima and discard duplicates. After $k$ steps, prove that the size of the resulting set is $t(n)$. Replace each member by its set of normalized quarter turns, then separately by the union of that set with the turns of its mirror. Prove that the respective numbers of different sets are $c(n)$ and $f(n)$, with equal codes exactly for equivalent shapes.",
+      "title": "Counting square polyominoes by adding one cell"
+    },
+    "zh": {
+      "contribution": "同一批平移代表元可计算三种数目，允许部分图形有非平凡对称性。",
+      "credit": "TOPP 问三种计数。此递推给出每个正整数阶的算法答案，未给出效率估计或闭式。",
+      "motivation": "对称图形的轨道较小，固定数直接除以八可能出错。",
+      "statement": "从原点一格出发。每一步加入任一未占用的共边邻格，减去两个坐标各自的最小值并去重。证明经过 $k$ 步恰有 $t(n)$ 个图形。将每个图形替换为其四种旋转规范形组成的集合，再分别考虑并入镜像的四种旋转规范形所得的集合。证明两种集合去重后分别有 $c(n)$ 和 $f(n)$ 个，且编码相同当且仅当图形等价。",
+      "title": "逐格扩张计算三种多格骨牌数"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-062448-BBA6-PolyominoCountsByNormalizedEdgeExtension",
+  "review_scope": {
+    "boundary_cases": "The initial set has one cell. A diagonal contact alone never adds a cell. The eight-cell border of a three by three square is retained.",
+    "correspondence": {
+      "conclusion": "Start with the origin cell. At each step adjoin any unoccupied edge neighbor, subtract the two coordinate minima and discard duplicates. After $k$ steps, prove that the size of the resulting set is $t(n)$. Replace each member by its set of normalized quarter turns, then separately by the union of that set with the turns of its mirror. Prove that the respective numbers of different sets are $c(n)$ and $f(n)$, with equal codes exactly for equivalent shapes.",
+      "correspondence": "The set of normalized images records a whole orbit. Two orbits meet exactly when they coincide, by closure and inversion of the four rotations or the eight symmetries. The Lean equality test also holds for empty inputs, outside the counting domain.",
+      "definitions": "Cells are indexed by their lower left corners. An edge crosses every cut separating the root from another occupied cell. This is equivalent to reachability because a proper reachable component would give a cut without a crossing. Subtracting minima removes exactly translations.",
+      "hypotheses": "Use $n=k+1$ distinct unit square cells of the integer lattice, connected across full edges. Holes are allowed. Count up to translation, up to translation and rotation, or up to all lattice isometries, respectively. Write $t(n),c(n),f(n)$ for these fixed, one-sided and free counts.",
+      "reviewer": "site-review-fdTNJOGPlfXoZ8rVo30GAd9_AQC1Nd88TvEvEor-wPE",
+      "scope": "Every connected finite shape can be ordered along a rooted spanning tree with parents first. Translation at each step commutes with adjoining a neighbor up to translation. This gives completeness, and adding neighbors preserves connectivity. The recurrence does not need to list all subsets of a bounding square.",
+      "source_statement": "Start with the origin cell. At each step adjoin any unoccupied edge neighbor, subtract the two coordinate minima and discard duplicates. After $k$ steps, prove that the size of the resulting set is $t(n)$. Replace each member by its set of normalized quarter turns, then separately by the union of that set with the turns of its mirror. Prove that the respective numbers of different sets are $c(n)$ and $f(n)$, with equal codes exactly for equivalent shapes."
+    },
+    "dependencies": "Integer coordinates, finite sets, images, unions and minima.",
+    "domains": "Nonempty finite subsets of the integer square lattice.",
+    "nonvacuity": "A horizontal strip exists in every positive order.",
+    "preparer": "site-publication-2e3f06e4794790f5f545965590c65d88894d7fc5",
+    "reviewer": "site-review-fdTNJOGPlfXoZ8rVo30GAd9_AQC1Nd88TvEvEor-wPE",
+    "source_sha256": "d390b06d8e102c2b6176d686568913c110455c5d68f9583b65fc297a8e19123e",
+    "target_digest": "f11363ae09eb3c21b4a4f5cc34a94f6e54ad013db3942f36e8416f6ecdd0477a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "The Open Problems Project editors"
+    ],
+    "locator": "Problem 37, Statement, enumeration under three equivalences",
+    "path": "README.md",
+    "prior_credit": "TOPP asks for three counts. The recurrence gives an algorithmic answer for every positive order. It makes no efficiency or closed form claim.",
+    "revision": "2e3f06e4794790f5f545965590c65d88894d7fc5",
+    "sha256": "d390b06d8e102c2b6176d686568913c110455c5d68f9583b65fc297a8e19123e"
+  },
+  "source_digest": "d390b06d8e102c2b6176d686568913c110455c5d68f9583b65fc297a8e19123e",
+  "sources": {
+    "README.md": {
+      "sha256": "d390b06d8e102c2b6176d686568913c110455c5d68f9583b65fc297a8e19123e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Union\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Finset.Max\n\nabbrev Cell37 := ℤ × ℤ\nabbrev Shape37 := Finset Cell37\n\ndef near37 (p : Cell37) : Shape37 :=\n  {(p.1+1,p.2), (p.1-1,p.2), (p.1,p.2+1), (p.1,p.2-1)}\n\ndef linked37 (r : Cell37) (S : Shape37) : Prop :=\n  r ∈ S ∧ ∀ U : Shape37, r ∈ U → (∃ z ∈ S, z ∉ U) →\n    ∃ x ∈ S, x ∈ U ∧ ∃ y ∈ S, y ∉ U ∧ y ∈ near37 x\n\ndef step37 (S : Shape37) : Finset Shape37 :=\n  ((S.biUnion near37).filter (fun y => y ∉ S)).image (fun y => insert y S)\n\ndef move37 (d p : Cell37) : Cell37 := (p.1 + d.1, p.2 + d.2)\n\ndef translate37 (d : Cell37) (s : Shape37) := s.image (move37 d)\n\ndef low37 (f : Cell37 → ℤ) (s : Shape37) : ℤ :=\n  if h : s.Nonempty then (s.image f).min' (h.image f) else 0\n\ndef offset37 (s : Shape37) : Cell37 := (-low37 Prod.fst s, -low37 Prod.snd s)\n\ndef norm37 (s : Shape37) := translate37 (offset37 s) s\n\ndef fixed37 : ℕ → Finset Shape37\n  | 0 => {{(0,0)}}\n  | k+1 => (fixed37 k).biUnion (fun s => (step37 s).image norm37)\n\ndef turn37 (p : Cell37) : Cell37 := (-p.2,p.1)\ndef reflect37 (p : Cell37) : Cell37 := (-p.1,p.2)\ndef R37 (s : Shape37) := s.image turn37\ndef F37 (s : Shape37) := s.image reflect37\n\ndef spins37 (s : Shape37) : Finset Shape37 :=\n  {norm37 s,norm37 (R37 s),norm37 (R37 (R37 s)),norm37 (R37 (R37 (R37 s)))}\n\ndef full37 (s : Shape37) : Finset Shape37 := spins37 s ∪ spins37 (F37 s)\n\ndef oneRelation37 (s t : Shape37) : Prop :=\n  ∃ d, translate37 d s = t ∨ translate37 d (R37 s) = t ∨\n    translate37 d (R37 (R37 s)) = t ∨ translate37 d (R37 (R37 (R37 s))) = t\n\ndef counts37 (k : ℕ) :=\n  ((fixed37 k).card, ((fixed37 k).image spins37).card, ((fixed37 k).image full37).card)\n\ndef exact37 {A : Type} (k n : ℕ) (code : Shape37 → A)\n    (rel : Shape37 → Shape37 → Prop) : Prop :=\n  ∃ C : Finset A, C.card = n ∧\n    (∀ c, c ∈ C ↔ ∃ s : Shape37, s.card = k+1 ∧ (∃ r, linked37 r s) ∧ code s = c) ∧\n    ∀ s t, code s = code t ↔ rel s t\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ,\n    exact37 k (counts37 k).1 norm37 (fun s t => ∃ d, translate37 d s = t) ∧\n    exact37 k (counts37 k).2.1 spins37 oneRelation37 ∧\n    exact37 k (counts37 k).2.2 full37 (fun s t => oneRelation37 s t ∨ oneRelation37 (F37 s) t)",
+    "state": "preparing",
+    "target_digest": "f11363ae09eb3c21b4a4f5cc34a94f6e54ad013db3942f36e8416f6ecdd0477a"
+  },
+  "target_id": "proposition"
+}
