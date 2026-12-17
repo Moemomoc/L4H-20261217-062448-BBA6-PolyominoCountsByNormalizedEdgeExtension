@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-062448-BBA6-PolyominoCountsByNormalizedEdgeExtension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f11363ae09eb3c21b4a4f5cc34a94f6e54ad013db3942f36e8416f6ecdd0477a",
+      "source": {
+        "revision": "2e3f06e4794790f5f545965590c65d88894d7fc5",
+        "path": "README.md",
+        "sha256": "d390b06d8e102c2b6176d686568913c110455c5d68f9583b65fc297a8e19123e",
+        "authors": [
+          "The Open Problems Project editors"
+        ],
+        "locator": "Problem 37, Statement, enumeration under three equivalences",
+        "prior_credit": "TOPP asks for three counts. The recurrence gives an algorithmic answer for every positive order. It makes no efficiency or closed form claim."
+      },
+      "reading": {
+        "en": {
+          "statement": "Start with the origin cell. At each step adjoin any unoccupied edge neighbor, subtract the two coordinate minima and discard duplicates. After $k$ steps, prove that the size of the resulting set is $t(n)$. Replace each member by its set of normalized quarter turns, then separately by the union of that set with the turns of its mirror. Prove that the respective numbers of different sets are $c(n)$ and $f(n)$, with equal codes exactly for equivalent shapes.",
+          "title": "Counting square polyominoes by adding one cell",
+          "value": "The same set of translation representatives computes all three counts without assuming that every orbit has eight elements."
+        },
+        "zh": {
+          "statement": "从原点一格出发。每一步加入任一未占用的共边邻格，减去两个坐标各自的最小值并去重。证明经过 $k$ 步恰有 $t(n)$ 个图形。将每个图形替换为其四种旋转规范形组成的集合，再分别考虑并入镜像的四种旋转规范形所得的集合。证明两种集合去重后分别有 $c(n)$ 和 $f(n)$ 个，且编码相同当且仅当图形等价。",
+          "title": "逐格扩张计算三种多格骨牌数",
+          "value": "同一批平移代表元可计算三种数目，允许部分图形有非平凡对称性。"
+        }
+      }
+    }
+  }
 }
